@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | QuickRSVP</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/dashboard" class="logo">QuickRSVP.</a>
+        <nav>
+            <form action="/logout" method="POST">
+                <button type="submit" class="button">
+                    Log out
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h1>Welcome, <span id="userName">Organizer</span>!</h1>
+        <p>Manage your events and guest lists.</p>
+
+        <section class="dashboard-card">
+            <h2>Create a new event</h2>
+
+            <p id="message" role="status"></p>
+
+            <form action="/events" method="POST" class="event-form">
+
+                <label for="title">Event name</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="date">Event date</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                          rows="3"></textarea>
+
+                <label for="capacity">Maximum capacity</label>
+                <input type="number" id="capacity" name="capacity"
+                       min="1" max="1000" required>
+
+                <button type="submit" class="button">
+                    Create event
+                </button>
+            </form>
+        </section>
+
+        <section class="dashboard-card">
+            <h2>My events</h2>
+
+            <label for="eventSearch">Search events</label>
+            <input type="search" id="eventSearch"
+                   placeholder="Search by event name...">
+
+            <div id="eventList">
+                <p>Loading events...</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

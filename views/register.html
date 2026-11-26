@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | QuickRSVP</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">QuickRSVP.</a>
+        <nav>
+            <a href="/login">Log in</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card">
+            <h1>Create your account</h1>
+            <p>Start organizing your events today.</p>
+
+            <p id="message" role="status"></p>
+
+            <form action="/register" method="POST">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name"
+                       autocomplete="name" required>
+
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email"
+                       autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       autocomplete="new-password"
+                       minlength="8" required>
+
+                <small id="passwordHint">
+                    Use at least 8 characters.
+                </small>
+
+                <button type="submit" class="button">
+                    Create account
+                </button>
+            </form>
+
+            <p class="auth-link">
+                Already have an account?
+                <a href="/login">Log in</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

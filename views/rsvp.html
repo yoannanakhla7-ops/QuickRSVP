@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event RSVP | QuickRSVP</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">QuickRSVP.</a>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card" id="rsvpPage">
+            <span class="eyebrow">YOU'RE INVITED</span>
+
+            <h1 id="eventTitle">Loading event...</h1>
+
+            <p id="eventDate"></p>
+            <p id="eventDescription"></p>
+
+            <p id="remainingSeats"></p>
+            <p id="message" role="status"></p>
+
+            <form id="rsvpForm" method="POST" hidden>
+                <label for="name">Full name</label>
+                <input type="text" id="name"
+                       name="name" required>
+
+                <label for="email">Email address</label>
+                <input type="email" id="email"
+                       name="email" required>
+
+                <button type="submit" class="button"
+                        id="rsvpButton" disabled>
+                    Confirm attendance
+                </button>
+            </form>
+
+            <p class="auth-link">
+                No account required.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
