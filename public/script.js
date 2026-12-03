@@ -160,20 +160,94 @@ function displayEvents(events) {
                     item.textContent =
                         guest.name + ' (' + guest.email + ')';
 
-                    guestList.appendChild(item);
-                });
+                    const removeForm = document.createElement('form');
+                    removeForm.method = 'POST';
+                    removeForm.action = '/events/' + event.id +
+                        '/guests/' + guest.id + '/delete';
+
+                    const removeButton = document.createElement('button');
+                    removeButton.type = 'submit';
+                    removeButton.textContent = 'Remove guest';
+                    removeButton.className = 'delete-button';
+
+                    removeForm.addEventListener('submit', e => {
+                        if (!confirm('Remove this guest?')) {
+                            e.preventDefault();
+                     }
+                    });
+
+    removeForm.appendChild(removeButton);
+    item.appendChild(removeForm);
+    guestList.appendChild(item);
+});
             } catch {
                 guestList.textContent = 'Unable to load guest list.';
             }
         });
 
+const editButton = document.createElement('button');
+editButton.type = 'button';
+editButton.textContent = 'Edit event';
+editButton.className = 'button';
+
+const editForm = document.createElement('form');
+editForm.method = 'POST';
+editForm.action = '/events/' + event.id + '/edit';
+editForm.className = 'event-form';
+editForm.hidden = true;
+
+const fields = [
+    ['title', 'Event title', 'text', event.title],
+    ['date', 'Event date', 'date', event.date],
+    ['description', 'Description', 'text', event.description],
+    ['capacity', 'Capacity', 'number', event.capacity]
+];
+
+fields.forEach(([name, labelText, type, value]) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+
+    input.id = 'edit-' + event.id + '-' + name;
+    input.name = name;
+    input.type = type;
+    input.value = value;
+    input.required = name !== 'description';
+
+    label.htmlFor = input.id;
+    label.textContent = labelText;
+
+    if (name === 'capacity') {
+        input.min = Math.max(1, event.attendeeCount);
+        input.max = 1000;
+        input.step = 1;
+    }
+
+    editForm.append(label, input);
+});
+
+const saveButton = document.createElement('button');
+saveButton.type = 'submit';
+saveButton.textContent = 'Save changes';
+saveButton.className = 'button';
+
+editForm.appendChild(saveButton);
+
+editButton.addEventListener('click', () => {
+    editForm.hidden = !editForm.hidden;
+
+    editButton.textContent = editForm.hidden
+        ? 'Edit event'
+        : 'Cancel editing';
+});
+
         const actions = document.createElement('div');
         actions.className = 'event-actions';
-        actions.append(rsvpLink, guestButton);
+        actions.append(rsvpLink, guestButton, editButton);
 
         card.append(
     title, date, description, capacity,
-    progress, remaining, actions, guestList, form
+    progress, remaining, actions, editForm,
+    guestList, form
 );
 
         eventList.appendChild(card);
@@ -214,6 +288,21 @@ if (message && params.get('error') === 'event') {
     message.className = 'error';
 }
 
+if (message && params.get('updated') === 'true') {
+    message.textContent = 'Event updated successfully!';
+    message.className = 'success';
+}
+
+if (message && params.get('error') === 'capacity') {
+    message.textContent =
+        'Capacity cannot be lower than the number of registered guests.';
+    message.className = 'error';
+}
+
+if (message && params.get('guestRemoved') === 'true') {
+    message.textContent = 'Guest removed successfully!';
+    message.className = 'success';
+}
 
 // Public RSVP page
 const rsvpPage = document.getElementById('rsvpPage');

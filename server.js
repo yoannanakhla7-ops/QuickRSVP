@@ -253,6 +253,58 @@ app.get('/api/events', requireLogin, (req, res) => {
     res.json(result);
 });
 
+// Update an event
+app.post('/events/:id/edit', requireLogin, (req, res) => {
+    const { title, date, description, capacity } = req.body || {};
+    const maxCapacity = Number(capacity);
+
+    const events = readData('events.json');
+
+    const event = events.find(
+        event => event.id === req.params.id &&
+                 event.ownerId === req.session.userId
+    );
+
+    if (!event) {
+        return res.status(404).send('Event not found.');
+    }
+
+    // Validate updated information
+    if (
+        typeof title !== 'string' ||
+        !title.trim() ||
+        typeof date !== 'string' ||
+        !date.trim() ||
+        !Number.isInteger(maxCapacity) ||
+        maxCapacity < 1 ||
+        maxCapacity > 1000
+    ) {
+        return res.redirect('/dashboard?error=event');
+    }
+
+    // Prevent capacity from falling below existing registrations
+    const rsvps = readData('rsvps.json');
+
+    const attendeeCount = rsvps.filter(
+        rsvp => rsvp.eventId === event.id
+    ).length;
+
+    if (maxCapacity < attendeeCount) {
+        return res.redirect('/dashboard?error=capacity');
+    }
+
+    // Update the existing event
+    event.title = title.trim();
+    event.date = date;
+    event.description = typeof description === 'string'
+        ? description.trim() : '';
+    event.capacity = maxCapacity;
+
+    writeData('events.json', events);
+
+    res.redirect('/dashboard?updated=true');
+});
+
 // Delete an event
 app.post('/events/:id/delete', requireLogin, (req, res) => {
     const events = readData('events.json');
@@ -408,6 +460,38 @@ app.get('/api/events/:id/guests', requireLogin, (req, res) => {
     ));
 });
 
+// Remove a guest from an owned event
+app.post('/events/:id/guests/:guestId/delete',
+    requireLogin, (req, res) => {
+
+    const events = readData('events.json');
+
+    const event = events.find(event =>
+        event.id === req.params.id &&
+        event.ownerId === req.session.userId
+    );
+
+    if (!event) {
+        return res.status(404).send('Event not found.');
+    }
+
+    const rsvps = readData('rsvps.json');
+
+    const guest = rsvps.find(rsvp =>
+        rsvp.id === req.params.guestId &&
+        rsvp.eventId === event.id
+    );
+
+    if (!guest) {
+        return res.status(404).send('Guest not found.');
+    }
+
+    writeData('rsvps.json', rsvps.filter(
+        rsvp => rsvp.id !== guest.id
+    ));
+
+    res.redirect('/dashboard?guestRemoved=true');
+});
 
 // Start the server
 app.listen(PORT, () => {

@@ -326,3 +326,7 @@ button:disabled {
     padding: 6px 0;
     overflow-wrap: anywhere;
 }
+
+.event-form[hidden] {
+    display: none !important;
+}
