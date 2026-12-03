@@ -48,7 +48,10 @@ Concordia University - Fall 2026
 - Password hashing
 - Session-based authentication
 - Protected organizer dashboard
-- Event creation and deletion
+- Full event CRUD (create, read, update and delete)
+- Event editing with prefilled information
+- Guest removal and automatic capacity updates
+- Prevention of capacity reduction below existing registrations
 - User-specific event management
 - Public RSVP pages
 - Duplicate RSVP prevention
@@ -119,6 +122,10 @@ created when the server starts if they do not exist.
 - Protected routes require authentication.
 - Event ownership is verified on the server.
 - Guest lists are restricted to event owners.
+- Event editing, deletion and guest removal require ownership verification.
+- Updated event capacity cannot be lower than the existing number of registered guests.
+- Session IDs are regenerated upon successful login.
+- Session cookies use HttpOnly and SameSite protection.
 - User input is validated on the server.
 - User-generated text is displayed using textContent.
 - Duplicate registrations and overbooking are checked
@@ -127,12 +134,15 @@ created when the server starts if they do not exist.
 ## Current Limitations
 
 - The application currently runs locally.
-- Event editing and guest removal are not yet implemented.
-- Sessions are stored in memory.
+- Sessions are stored in memory and reset when the server restarts.
 - JSON storage is intended for a small-scale MVP.
 - Additional production security hardening is required.
 
 ## Development Status
 
-Milestone MVP completed. Further testing, improvements,
-and deployment are planned before the final submission.
+Final MVP completed for SOEN 287 - Fall 2026.
+
+The application supports full event CRUD, authentication,
+per-user authorization, public RSVP registration, guest
+management, duplicate prevention, capacity enforcement,
+dynamic event search and persistent JSON storage.
