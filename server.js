@@ -507,8 +507,9 @@ app.get('/api/events/:id/qr', requireLogin, async (req, res) => {
     }
 
     try {
-        const url = 'http://localhost:' + PORT +
-            '/rsvp/' + event.id;
+        const url = (process.env.RENDER_EXTERNAL_URL ||
+    'http://localhost:' + PORT) +
+    '/rsvp/' + event.id;
 
         const qr = await QRCode.toBuffer(url, {
             width: 240,
