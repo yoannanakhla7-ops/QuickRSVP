@@ -23,7 +23,31 @@
     <main class="dashboard">
         <h1>Welcome, <span id="userName">Organizer</span>!</h1>
         <p>Manage your events and guest lists.</p>
+<section class="stats-grid" aria-label="Dashboard statistics">
+    <article class="stat-card">
+        <p>Total events</p>
+        <h2 id="totalEvents">0</h2>
+        <small>Events created</small>
+    </article>
 
+    <article class="stat-card">
+        <p>Total registrations</p>
+        <h2 id="totalGuests">0</h2>
+        <small>Confirmed guests</small>
+    </article>
+
+    <article class="stat-card">
+        <p>Available seats</p>
+        <h2 id="availableSeats">0</h2>
+        <small>Across all events</small>
+    </article>
+
+    <article class="stat-card">
+        <p>Occupancy rate</p>
+        <h2 id="occupancyRate">0%</h2>
+        <small>Capacity filled</small>
+    </article>
+</section>
         <section class="dashboard-card">
             <h2>Create a new event</h2>
 
