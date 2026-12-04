@@ -1,4 +1,3 @@
-
 # QuickRSVP
 
 ## Project Overview
@@ -9,6 +8,13 @@ designed for student clubs and small community organizers.
 It allows organizers to create capacity-limited events,
 share RSVP links, and manage guest lists without relying
 on spreadsheets or complex ticketing platforms.
+
+## Live Application
+
+https://quickrsvp-biy4.onrender.com
+
+The application is publicly deployed through Render and
+accessible on desktop and mobile devices.
 
 ## Team Members
 
@@ -40,11 +46,18 @@ Concordia University - Fall 2026
 ### Configuration
 - dotenv
 
+### QR Code Generation
+- qrcode
+
+### Deployment and Version Control
+- Render
+- Git
+- GitHub
+
 ## Implemented Features
 
 - Public landing page
-- User registration
-- User login and logout
+- User registration, login and logout
 - Password hashing
 - Session-based authentication
 - Protected organizer dashboard
@@ -59,28 +72,40 @@ Concordia University - Fall 2026
 - Private guest lists
 - Dynamic event search
 - Attendance progress indicators
-- Responsive interface
+- Dashboard analytics: total events, registrations,
+  available seats and occupancy rate
+- Event countdowns
+- Open, full and past-event status indicators
+- Shareable RSVP links with clipboard functionality
+- Automatically generated QR codes
+- Responsive desktop and mobile interface
 - Server-side input validation
-- Persistent JSON storage
+- Local JSON persistence
+- Public deployment through Render
 
 ## Project Structure
 
-    QuickRSVP/
-    ├── data/
-    ├── public/
-    │   ├── style.css
-    │   └── script.js
-    ├── views/
-    │   ├── index.html
-    │   ├── register.html
-    │   ├── login.html
-    │   ├── dashboard.html
-    │   └── rsvp.html
-    ├── server.js
-    ├── package.json
-    ├── package-lock.json
-    ├── .gitignore
-    └── README.md
+```text
+QuickRSVP/
+├── data/
+├── public/
+│   ├── style.css
+│   └── script.js
+├── views/
+│   ├── index.html
+│   ├── register.html
+│   ├── login.html
+│   ├── dashboard.html
+│   └── rsvp.html
+├── server.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
+
+The data directory and JSON files are automatically
+created when the server starts.
 
 ## Installation and Setup
 
@@ -90,30 +115,52 @@ Concordia University - Fall 2026
 - npm
 - Git
 
+### Clone the Repository
+
+```bash
+git clone https://github.com/yoannanakhla7-ops/QuickRSVP.git
+cd QuickRSVP
+```
+
 ### Install Dependencies
 
-Run the following command in the project directory:
-
-    npm ci
+```bash
+npm ci
+```
 
 ### Environment Configuration
 
 Generate a local .env file using:
 
-    node -e "console.log('PORT=3000\nSESSION_SECRET='+require('crypto').randomBytes(32).toString('hex'))" > .env
+```bash
+node -e "console.log('PORT=3000\nSESSION_SECRET='+require('crypto').randomBytes(32).toString('hex'))" > .env
+```
 
 The .env file must not be committed to GitHub.
 
 ### Run the Application
 
-    node server.js
+```bash
+node server.js
+```
 
 Open the following address in a web browser:
 
-    http://localhost:3000
+http://localhost:3000
 
 The JSON storage directory and files are automatically
 created when the server starts if they do not exist.
+
+## Data Model
+
+| File | Purpose |
+| --- | --- |
+| users.json | User accounts and hashed passwords |
+| events.json | Event details, ownership and capacity |
+| rsvps.json | Guest registrations associated with events |
+
+Unique identifiers establish relationships between users,
+events and registrations.
 
 ## Security Measures
 
@@ -122,21 +169,57 @@ created when the server starts if they do not exist.
 - Protected routes require authentication.
 - Event ownership is verified on the server.
 - Guest lists are restricted to event owners.
-- Event editing, deletion and guest removal require ownership verification.
-- Updated event capacity cannot be lower than the existing number of registered guests.
+- Event editing, deletion, guest removal and QR code
+  generation require ownership verification.
+- Updated event capacity cannot be lower than the
+  existing number of registered guests.
 - Session IDs are regenerated upon successful login.
-- Session cookies use HttpOnly and SameSite protection.
+- Session cookies use HttpOnly and SameSite settings.
 - User input is validated on the server.
-- User-generated text is displayed using textContent.
+- User-generated text is displayed using textContent
+  to reduce cross-site scripting risks.
 - Duplicate registrations and overbooking are checked
   before saving an RSVP.
+- Email addresses are normalized before storage.
+- Private routes verify resource ownership to prevent
+  Insecure Direct Object Reference (IDOR) attacks.
+- Environment secrets and generated dependencies are
+  excluded from version control.
+
+## Deployment
+
+QuickRSVP is deployed using Render.
+
+- Build command: npm ci
+- Start command: node server.js
+- Environment variables are configured through Render.
+- QR code URLs support both local development and
+  public deployment.
 
 ## Current Limitations
 
-- The application currently runs locally.
-- Sessions are stored in memory and reset when the server restarts.
+- Render's free hosting uses temporary file storage.
+  Hosted data may be lost after restarts or redeployments.
+- The hosted application may experience a cold-start
+  delay following inactivity.
+- Sessions are stored in memory and reset when the
+  server restarts.
 - JSON storage is intended for a small-scale MVP.
-- Additional production security hardening is required.
+- Past-event indicators do not automatically close
+  registration.
+- Additional production security hardening and
+  comprehensive automated testing are required.
+
+## Future Improvements
+
+- Durable hosted storage
+- Persistent session management
+- Email confirmations and reminders
+- Guest check-in functionality
+- CSV guest list export
+- Automatic waiting lists
+- Automatic registration closure
+- Additional security hardening and automated testing
 
 ## Development Status
 
@@ -145,4 +228,7 @@ Final MVP completed for SOEN 287 - Fall 2026.
 The application supports full event CRUD, authentication,
 per-user authorization, public RSVP registration, guest
 management, duplicate prevention, capacity enforcement,
-dynamic event search and persistent JSON storage.
+dashboard analytics, event countdowns, QR code generation
+and responsive design.
+
+The application is publicly deployed through Render.
