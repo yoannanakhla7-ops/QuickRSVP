@@ -62,7 +62,29 @@ const eventList = document.getElementById('eventList');
 const eventSearch = document.getElementById('eventSearch');
 
 let allEvents = [];
+function updateStatistics(events) {
+    const totalGuests = events.reduce(
+        (sum, event) => sum + event.attendeeCount, 0
+    );
 
+    const totalCapacity = events.reduce(
+        (sum, event) => sum + event.capacity, 0
+    );
+
+    document.getElementById('totalEvents').textContent =
+        events.length;
+
+    document.getElementById('totalGuests').textContent =
+        totalGuests;
+
+    document.getElementById('availableSeats').textContent =
+        totalCapacity - totalGuests;
+
+    document.getElementById('occupancyRate').textContent =
+        totalCapacity > 0
+            ? Math.round(totalGuests / totalCapacity * 100) + '%'
+            : '0%';
+}
 function displayEvents(events) {
     eventList.replaceChildren();
 
@@ -80,7 +102,37 @@ function displayEvents(events) {
 
         const title = document.createElement('h3');
         title.textContent = event.title;
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 
+const eventDay = new Date(event.date + 'T00:00:00');
+
+const daysLeft = Math.round(
+    (eventDay - today) / 86400000
+);
+
+const status = document.createElement('span');
+status.className = 'event-status';
+
+if (daysLeft < 0) {
+    status.textContent = 'Past event';
+    status.classList.add('past');
+} else if (event.attendeeCount >= event.capacity) {
+    status.textContent = 'Sold out';
+    status.classList.add('full');
+} else {
+    status.textContent = 'Registration open';
+    status.classList.add('open');
+}
+
+const countdown = document.createElement('p');
+countdown.className = 'event-countdown';
+
+countdown.textContent = daysLeft < 0
+    ? 'Event ended'
+    : daysLeft === 0
+        ? 'Happening today'
+        : daysLeft + ' days to go';
         const date = document.createElement('p');
         date.textContent = 'Date: ' + event.date;
 
@@ -126,7 +178,23 @@ function displayEvents(events) {
         rsvpLink.target = '_blank';
         rsvpLink.rel = 'noopener noreferrer';
         rsvpLink.className = 'button';
+const copyButton = document.createElement('button');
+copyButton.type = 'button';
+copyButton.className = 'secondary-button';
+copyButton.textContent = 'Copy RSVP link';
 
+copyButton.addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(rsvpLink.href);
+        copyButton.textContent = 'Link copied!';
+
+        setTimeout(() => {
+            copyButton.textContent = 'Copy RSVP link';
+        }, 2000);
+    } catch {
+        window.prompt('Copy this RSVP link:', rsvpLink.href);
+    }
+});
         const guestButton = document.createElement('button');
         guestButton.type = 'button';
         guestButton.textContent = 'View guest list';
@@ -240,13 +308,41 @@ editButton.addEventListener('click', () => {
         : 'Cancel editing';
 });
 
+const qrButton = document.createElement('button');
+qrButton.type = 'button';
+qrButton.className = 'secondary-button';
+qrButton.textContent = 'Show QR code';
+
+const qrPanel = document.createElement('div');
+qrPanel.className = 'qr-panel';
+qrPanel.hidden = true;
+
+const qrImage = document.createElement('img');
+qrImage.alt = 'Event registration QR code';
+qrImage.width = 180;
+qrImage.height = 180;
+
+qrPanel.appendChild(qrImage);
+
+qrButton.addEventListener('click', () => {
+    qrPanel.hidden = !qrPanel.hidden;
+
+    if (!qrPanel.hidden) {
+        qrImage.src = '/api/events/' + event.id + '/qr';
+    }
+
+    qrButton.textContent = qrPanel.hidden
+        ? 'Show QR code'
+        : 'Hide QR code';
+});
         const actions = document.createElement('div');
         actions.className = 'event-actions';
-        actions.append(rsvpLink, guestButton, editButton);
+        actions.append(rsvpLink, copyButton, qrButton, guestButton, editButton);
 
         card.append(
-    title, date, description, capacity,
-    progress, remaining, actions, editForm,
+    status, title, countdown, date,
+    description, capacity, progress,
+    remaining, actions, qrPanel, editForm, 
     guestList, form
 );
 
@@ -264,6 +360,7 @@ if (eventList) {
         })
         .then(events => {
             allEvents = events;
+            updateStatistics(allEvents);
             displayEvents(allEvents);
         })
         .catch(() => {

@@ -7,6 +7,7 @@ const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const QRCode = require('qrcode');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -491,6 +492,33 @@ app.post('/events/:id/guests/:guestId/delete',
     ));
 
     res.redirect('/dashboard?guestRemoved=true');
+});
+
+app.get('/api/events/:id/qr', requireLogin, async (req, res) => {
+    const events = readData('events.json');
+
+    const event = events.find(event =>
+        event.id === req.params.id &&
+        event.ownerId === req.session.userId
+    );
+
+    if (!event) {
+        return res.status(404).send('Event not found.');
+    }
+
+    try {
+        const url = 'http://localhost:' + PORT +
+            '/rsvp/' + event.id;
+
+        const qr = await QRCode.toBuffer(url, {
+            width: 240,
+            margin: 2
+        });
+
+        res.type('png').send(qr);
+    } catch {
+        res.status(500).send('Unable to generate QR code.');
+    }
 });
 
 // Start the server

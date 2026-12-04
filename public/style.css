@@ -330,3 +330,135 @@ button:disabled {
 .event-form[hidden] {
     display: none !important;
 }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(37, 77, 64, 0.05);
+}
+
+.stat-card:first-child {
+    background: var(--green);
+    color: white;
+}
+
+.stat-card p {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.stat-card h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin: 14px 0;
+    color: var(--green);
+}
+
+.stat-card:first-child h2,
+.stat-card:first-child small {
+    color: white;
+}
+
+.stat-card small {
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+    }
+}
+
+.event-item {
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    border-left: 4px solid var(--green);
+    box-shadow: 0 5px 20px rgba(37, 77, 64, 0.06);
+    transition: box-shadow 0.2s;
+}
+
+.event-item:hover {
+    box-shadow: 0 8px 25px rgba(37, 77, 64, 0.12);
+}
+
+.event-item h3 {
+    font-size: 26px;
+    margin: 12px 0 4px;
+}
+
+.event-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.event-status.open {
+    background: #e3f1e7;
+    color: #267344;
+}
+
+.event-status.full {
+    background: #fceaea;
+    color: #a83232;
+}
+
+.event-status.past {
+    background: #eeeeee;
+    color: #68736c;
+}
+
+.event-item .event-countdown {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.secondary-button {
+    background: white;
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #e3f1e7;
+}
+
+.qr-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.qr-panel img {
+    max-width: 100%;
+    border-radius: 8px;
+}
